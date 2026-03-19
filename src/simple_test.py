@@ -1,3 +1,6 @@
+import numpy as np
+import pandas as pd
+from PIL import Image
 # Simple Python script unrelated to current code
 print("Hello, this is a simple test script.")
 print("Python environment works.")
