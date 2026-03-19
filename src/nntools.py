@@ -159,7 +159,7 @@ class Experiment(object):
         config_path = os.path.join(output_dir, "config.txt")
 
         # Transfer all local arguments/variables into attributes
-        locs = {k: v for k, v in locals().items() if k is not 'self'}
+        locs = {k: v for k, v in locals().items() if k != 'self'}
         self.__dict__.update(locs)
 
         # Load checkpoint and check compatibility
@@ -269,7 +269,7 @@ class Experiment(object):
             if not self.perform_validation_during_training:
                 self.history.append(self.stats_manager.summarize())
                 print("Epoch {} | Time: {:.2f}s | Training Loss: {:.6f}".format(
-                    self.epoch, time.time() - s, self.history[-1][0]['loss']))
+                    self.epoch, time.time() - s, self.history[-1]['loss']))
             else:
                 self.history.append(
                     (self.stats_manager.summarize(), self.evaluate()))

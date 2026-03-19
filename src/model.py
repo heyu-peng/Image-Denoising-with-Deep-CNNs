@@ -29,7 +29,7 @@ class DnCNN(NNRegressor):
 
         # batch normalization
         self.bn = nn.ModuleList()
-        self.bn.extend([nn.BatchNorm2d(C, C) for _ in range(D)])
+        self.bn.extend([nn.BatchNorm2d(C) for _ in range(D)])
         # initialize the weights of the Batch normalization layers
         for i in range(D):
             nn.init.constant_(self.bn[i].weight.data, 1.25 * np.sqrt(C))
@@ -61,7 +61,7 @@ class UDnCNN(NNRegressor):
 
         # batch normalization
         self.bn = nn.ModuleList()
-        self.bn.extend([nn.BatchNorm2d(C, C) for _ in range(D)])
+        self.bn.extend([nn.BatchNorm2d(C) for _ in range(D)])
         # initialize the weights of the Batch normalization layers
         for i in range(D):
             nn.init.constant_(self.bn[i].weight.data, 1.25 * np.sqrt(C))
@@ -121,7 +121,7 @@ class DUDnCNN(NNRegressor):
 
         # batch normalization
         self.bn = nn.ModuleList()
-        self.bn.extend([nn.BatchNorm2d(C, C) for _ in range(D)])
+        self.bn.extend([nn.BatchNorm2d(C) for _ in range(D)])
         # initialize the weights of the Batch normalization layers
         for i in range(D):
             nn.init.constant_(self.bn[i].weight.data, 1.25 * np.sqrt(C))
