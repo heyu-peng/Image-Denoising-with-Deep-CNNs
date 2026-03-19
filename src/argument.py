@@ -17,7 +17,7 @@ def parse():
     parser.add_argument('--D', type=int,
                         default=6, help='number of dilated convolutional layer')
     parser.add_argument('--C', type=int,
-                        default=64, help='kernel size of convolutional layer')
+                        default=64, help='number of channels in hidden layers')
     parser.add_argument('--plot', type=bool, default=False,
                         help='plot loss during training or not')
     parser.add_argument('--model', type=str, default='dudncnn',
@@ -26,6 +26,8 @@ def parse():
                         help='learning rate for training')
     parser.add_argument('--image_size', type=tuple, default=(180, 180))
     parser.add_argument('--test_image_size', type=tuple, default=(320, 320))
+    parser.add_argument('--in_channels', type=int, default=3, help='input channels')
+    parser.add_argument('--out_channels', type=int, default=1, help='output channels')
     parser.add_argument('--batch_size', type=int, default=4)
     parser.add_argument('--sigma', type=int, default=30)
 
@@ -48,5 +50,7 @@ class Args():
         self.lr = 1e-3
         self.image_size = (180, 180)
         self.test_image_size = (320, 320)
+        self.in_channels = 3
+        self.out_channels = 1
         self.batch_size = 4
         self.sigma = 30

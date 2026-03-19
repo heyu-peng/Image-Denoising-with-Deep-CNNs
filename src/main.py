@@ -19,11 +19,11 @@ def run(args):
 
     # model
     if args.model == 'dncnn':
-        net = DnCNN(args.D, C=args.C).to(device)
+        net = DnCNN(args.D, C=args.C, in_channels=args.in_channels, out_channels=args.out_channels).to(device)
     elif args.model == 'udncnn':
-        net = UDnCNN(args.D, C=args.C).to(device)
+        net = UDnCNN(args.D, C=args.C, in_channels=args.in_channels, out_channels=args.out_channels).to(device)
     elif args.model == 'dudncnn':
-        net = DUDnCNN(args.D, C=args.C).to(device)
+        net = DUDnCNN(args.D, C=args.C, in_channels=args.in_channels, out_channels=args.out_channels).to(device)
     else:
         raise NameError('Please enter: dncnn, udncnn, or dudncnn')
 
